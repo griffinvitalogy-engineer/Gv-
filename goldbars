@@ -1,0 +1,19 @@
+gvt-vault-app/
+├── .env.local                          ← secrets, gitignored
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx                        ← Landing
+│   ├── tokenize/page.tsx
+│   ├── verify/page.tsx
+│   ├── dashboard/page.tsx
+│   └── api/
+│       ├── mint/route.ts               ← server-side mint (uses service key)
+│       ├── verify/route.ts             ← server-side verify
+│       └── balance/route.ts            ← server-side balance query
+├── lib/
+│   ├── supabase-admin.ts               ← server-side Supabase client
+│   ├── supabase-client.ts              ← browser-side (anon key only)
+│   ├── minter.ts                       ← Sepolia contract call
+│   └── seal.ts                         ← Merkle seal (from vault.ts)
+├── package.json
+└── next.config.js
