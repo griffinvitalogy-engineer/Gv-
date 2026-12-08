@@ -17,3 +17,35 @@ gvt-vault-app/
 │   └── seal.ts                         ← Merkle seal (from vault.ts)
 ├── package.json
 └── next.config.js
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {Script, console2} from "forge-std/Script.sol";
+import {GxcVaultCheckpoint, GxcGoldCustodian} from "../contracts/GxcVaultAndCustody.sol";
+
+contract DeployGxcVault is Script {
+    address constant BASE_USDC = 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913;
+    uint256 constant SINGLE_TRANCHE_CAP = 300_000_000;      // $300.00 USDC (6 decimals)
+    uint256 constant DAILY_CADENCE_CAP = 1_296_000_000_000; // $1,296,000.00/day
+
+    function run() external {
+        address owner = vm.envAddress("GXC_OWNER_ADDRESS");
+        address authority = vm.envAddress("GXC_AUTHORITY_ADDRESS");
+        address guardian = vm.envAddress("GXC_GUARDIAN_ADDRESS");
+        address recipient = vm.envAddress("ALLOWLISTED_RECIPIENT_ADDRESS");
+
+        vm.startBroadcast();
+
+        GxcVaultCheckpoint vault = new GxcVaultCheckpoint(owner, authority, guardian);
+        vault.configureTokenLimits(BASE_USDC, true, SINGLE_TRANCHE_CAP, DAILY_CADENCE_CAP);
+        vault.setRecipientAllowlist(recipient, true);
+
+        GxcGoldCustodian goldCustodian = new GxcGoldCustodian(owner, address(vault));
+
+        vm.stopBroadcast();
+
+        console2.log("GxcVaultCheckpoint:", address(vault));
+        console2.log("GxcGoldCustodian:", address(goldCustodian));
+    }
+}
