@@ -1,6 +1,3 @@
-# Gv-
-gv-platform/ ├── engine/ ├── scheduler/ ├── runtime/ ├── connectors/ │   ├── input/ │   └── output/ ├── api/ ├── ui/ ├── simulation/ ├── telemetry/ ├── operators/ ├── deployments/ │   ├── kubernetes/ │   └── terraform/ ├── sdk/ └── docs/
-
 Here is a ready-to-push repository scaffold for Griffin Vault & Gold Custody (gxc-vault-hub) so you can initialize it immediately on GitHub (git init && git add . && git commit -m "feat: initial GXC vault, gold custody, and finality ledger").
 1. Repository Layout
 gxc-vault-hub/
